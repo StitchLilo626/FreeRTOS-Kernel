@@ -90,9 +90,10 @@
         #endif
 
         #define portFPU_REG_SIZE                ( __riscv_flen / 8 )
-        #define portFPU_REG_COUNT               33 /* 32 Floating point registers plus one CSR. */
+        #define portFPU_REG_COUNT               32 /* Floating point registers. */
         #define portFPU_REG_OFFSET( regIndex )  ( ( 2 * portWORD_SIZE ) + ( regIndex * portFPU_REG_SIZE ) )
-        #define portFPU_CONTEXT_SIZE            ( portFPU_REG_SIZE * portFPU_REG_COUNT )
+        /* FCSR is saved/restored with store_x/load_x, so reserve an XLEN-sized slot. */
+        #define portFPU_CONTEXT_SIZE            ( ( portFPU_REG_SIZE * portFPU_REG_COUNT ) + portWORD_SIZE )
     #else
         #error configENABLE_FPU must not be set to 1 if the hardware does not have FPU
     #endif
